@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ product.name }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+
+<style>
+
+body{
+background:#f1f3f6;
+}
+
+/* product image */
+
+.product-image{
+border-radius:10px;
+transition:0.3s;
+}
+
+.product-image:hover{
+transform:scale(1.05);
+}
+
+/* rating badge */
+
+.rating-badge{
+background:#388e3c;
+color:white;
+padding:3px 8px;
+border-radius:4px;
+font-size:14px;
+}
+
+/* price */
+
+.price{
+color:#388e3c;
+font-weight:700;
+font-size:26px;
+}
+
+/* discount */
+
+.old-price{
+text-decoration:line-through;
+color:#878787;
+}
+
+.discount{
+color:#388e3c;
+font-weight:600;
+}
+
+/* buttons */
+
+.buy-btn{
+background:#fb641b;
+color:white;
+font-weight:600;
+}
+
+.buy-btn:hover{
+background:#e85a14;
+color:white;
+}
+
+.cart-btn{
+background:#2e7d32;
+color:white;
+font-weight:600;
+}
+
+.cart-btn:hover{
+background:#1b5e20;
+color:white;
+}
+
+.delivery-box{
+border:1px solid #ddd;
+padding:10px;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+<div class="row">
+
+<!-- IMAGE SECTION -->
+
+<div class="col-md-5">
+
+<div class="card shadow-sm p-4 text-center">
+
+<img src="/static/uploads/product_images/{{ product.image }}"
+class="img-fluid product-image"
+alt="{{ product.name }}">
+
+</div>
+
+</div>
+
+
+<!-- DETAILS -->
+
+<div class="col-md-7">
+
+<h2 class="fw-bold">{{ product.name }}</h2>
+
+<div class="mb-2">
+
+<span class="rating-badge">
+⭐ 4.3
+</span>
+
+<span class="text-muted ms-2">
+1,245 ratings
+</span>
+
+</div>
+
+<p class="text-muted">
+Category: {{ product.category }}
+</p>
+
+<div class="mb-3">
+
+<span class="price">₹{{ product.price }}</span>
+
+<span class="old-price ms-2">
+₹{{ product.price + 20 }}
+</span>
+
+<span class="discount ms-2">
+20% off
+</span>
+
+</div>
+
+<p class="mb-4">
+<strong>Description:</strong><br>
+{{ product.description }}
+</p>
+
+
+
+<!-- BUTTONS -->
+
+<div class="d-flex gap-3">
+
+<form action="/user/add-to-cart/{{ product.product_id }}" method="GET">
+
+<button class="btn cart-btn btn-lg">
+Add to Cart
+</button>
+
+</form>
+
+<form action="/user/buy-now/{{ product.product_id }}" method="GET">
+
+<button class="btn buy-btn btn-lg">
+Buy Now
+</button>
+
+</form>
+
+<a href="/user-dashboard"
+class="btn btn-outline-secondary btn-lg">
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

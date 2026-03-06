@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="user-page">
+
+<h2 class="page-title">My Profile</h2>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="success-msg">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST"
+      action="/user/profile"
+      class="user-form">
+
+    <label>Name:</label>
+    <input type="text"
+           name="name"
+           value="{{ user.name }}"
+           required>
+
+    <label>Email:</label>
+    <input type="email"
+           name="email"
+           value="{{ user.email }}"
+           required>
+
+    <label>New Password (optional):</label>
+    <input type="password"
+           name="password"
+           placeholder="Leave blank to keep current password">
+
+    <button type="submit" class="primary-btn">
+        Update Profile
+    </button>
+
+</form>
+
+<a href="/user-dashboard" class="link-btn">
+    Back to Dashboard
+</a>
+
+</body>
+</html>

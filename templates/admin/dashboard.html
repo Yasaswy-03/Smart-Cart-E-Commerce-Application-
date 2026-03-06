@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <p class="success-msg">{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="dashboard-card">
+
+    <p class="dashboard-welcome">
+        Welcome, {{ admin_name }}
+    </p>
+
+    <a href="/admin/add-item" class="dashboard-link">Add Product</a>
+    <a href="/admin/item-list" class="dashboard-link">View All Products</a>
+    <a href="/admin/profile" class="dashboard-link">Profile</a>
+    <a href="/admin-logout" class="dashboard-link danger">Logout</a>
+
+  </div>
+
+  <p class="dashboard-footer">
+      This is your admin dashboard.
+  </p>
+
+</body>
+</html>

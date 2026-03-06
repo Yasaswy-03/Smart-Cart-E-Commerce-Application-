@@ -1,0 +1,676 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===============================
+   ANIMATED GRADIENT BACKGROUND
+================================ */
+@keyframes gradientBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ===============================
+   HOME PAGE HERO SECTION
+================================ */
+.home-page {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #1d976c, #93f9b9, #1b8a5a, #21c08b);
+    background-size: 400% 400%;
+    animation: gradientBackground 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.home-wrapper {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 60px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    color: #fff;
+}
+
+.index {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.home-tagline {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.box {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap; /* responsive wrap */
+}
+
+.inner-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.inner-box:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+
+.inner-box a {
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.admin-box a { color: #0d4a2d; }
+.user-box a { color: #1d976c; }
+
+/* ===============================
+   AUTH PAGES (GLASSMORPHISM)
+================================ */
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #1d976c, #93f9b9, #1b8a5a, #21c08b);
+    background-size: 400% 400%;
+    animation: gradientBackground 10s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-title {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Floating labels effect approximation */
+.auth-box label {
+    font-weight: 600;
+    color: #fff;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-box input:focus {
+    border-color: #fff;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0f5132;
+    background: linear-gradient(90deg, #1d976c, #0f5132);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 20px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.auth-box a {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #eafff6;
+    transition: color 0.3s ease;
+}
+
+.auth-box a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.auth-error {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+.success-msg {
+    background: rgba(25, 135, 84, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* ===============================
+   MEDIA QUERIES (RESPONSIVE FIXES)
+================================ */
+@media (max-width: 768px) {
+    .index {
+        font-size: 2.5rem;
+    }
+    .home-wrapper {
+        padding: 40px 20px;
+    }
+    .auth-box {
+        padding: 30px 25px;
+    }
+    .auth-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .index {
+        font-size: 2rem;
+    }
+    .home-tagline {
+        font-size: 1rem;
+    }
+    .box {
+        flex-direction: column;
+        align-items: center;
+    }
+    .inner-box {
+        width: 100%;
+        max-width: 100%;
+    }
+    .auth-box {
+        padding: 25px 20px;
+    }
+    .primary-btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+
+
+
+
+/* Admin form card */
+.admin-form {
+    background: #ffffff;
+    padding: 35px 40px;
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Labels */
+.admin-form label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+/* Inputs & textarea */
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.admin-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+    border-color: #1d976c;
+    outline: none;
+}
+
+/* Primary button */
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1d976c;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #0f5132;
+}
+
+/* Link styled as button */
+.link-btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #1d976c;
+}
+
+.link-btn:hover {
+    color: #0f5132;
+}
+/* ===== ADMIN PROFILE EXTRA STYLES ===== */
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 15px;
+}
+
+.info-text {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+/* ===== ADMIN DASHBOARD ===== */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d976c, #93f9b9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dashboard card */
+.dashboard-card {
+    background: #ffffff;
+    padding: 35px 40px;
+    width: 360px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Welcome text */
+.dashboard-welcome {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #1d976c;
+}
+
+/* Dashboard links */
+.dashboard-link {
+    display: block;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #f4f6f8;
+    color: #1d976c;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.dashboard-link:hover {
+    background: #1d976c;
+    color: #ffffff;
+}
+
+/* Logout danger */
+.dashboard-link.danger {
+    background: #ffe5e5;
+    color: #dc3545;
+}
+
+.dashboard-link.danger:hover {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+/* Footer text */
+.dashboard-footer {
+    margin-top: 15px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* Reuse existing success message */
+.success-msg {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+/* ===== ADMIN TABLE PAGES ===== */
+
+.table-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-form input,
+.filter-form select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Small buttons */
+.small-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* Admin table */
+.admin-table {
+    width: 100%;
+    max-width: 1100px;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.admin-table th {
+    background: #1d976c;
+    color: #ffffff;
+    padding: 12px;
+    text-align: center;
+}
+
+.admin-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table tr:hover {
+    background: #f5f5f5;
+}
+
+/* Table image */
+.table-img {
+    width: 70px;
+    border-radius: 6px;
+}
+
+/* Action links */
+.table-link {
+    color: #1d976c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.table-link:hover {
+    text-decoration: underline;
+}
+
+.table-link.danger {
+    color: #dc3545;
+}
+/* ===============================
+   ADMIN LOGIN PAGE FIXES ONLY
+================================ */
+
+/* Better spacing between title, message & card */
+.auth-title {
+    margin-bottom: 12px;
+}
+
+/* Flash message spacing */
+.auth-error,
+.success-msg {
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+/* Form input spacing */
+.auth-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.auth-box input {
+    margin-bottom: 18px;
+}
+
+/* Button spacing */
+.primary-btn {
+    margin-bottom: 12px;
+}
+
+
+/* ===============================
+   BRAND COLORS (USER MODULE)
+================================ */
+
+.brand-green {
+    background-color: #1d976c !important;
+    color: #fff !important;
+}
+
+.brand-text {
+    color: #1d976c !important;
+}
+
+/* ===============================
+   USER PROFILE PAGE
+================================ */
+
+.user-page {
+    min-height: 100vh;
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.user-page .page-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #1d976c;
+}
+
+.user-form {
+    background: #ffffff;
+    width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.user-form label {
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.user-form input {
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.user-page .link-btn {
+    margin-top: 20px;
+    text-decoration: none;
+    color: #1d976c;
+    font-weight: bold;
+}
+
+.user-page .success-msg {
+    color: green;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+
+.footer-section{
+background:#ffffff;
+border-top:1px solid #e5e5e5;
+padding:40px 0;
+}
+
+.footer-left{
+display:flex;
+flex-direction:column;
+justify-content:center;
+height:100%;
+}
+
+.copyright{
+font-size:16px;
+font-weight:500;
+margin-bottom:5px;
+}
+
+.build-text{
+color:#6c757d;
+font-size:14px;
+}
+
+.footer-title{
+font-weight:600;
+margin-bottom:15px;
+}
+
+.contact-btn{
+background:#212529;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+.contact-btn:hover{
+background:#000;
+transform:scale(1.02);
+}
+
+.footer-links li{
+margin-bottom:6px;
+}
+
+.footer-links a{
+text-decoration:none;
+color:#333;
+font-size:14px;
+}
+
+.footer-links a:hover{
+color:#198754;
+}
+
+.footer-left{
+display:flex;
+flex-direction:column;
+justify-content:center;
+height:100%;
+}
+
+/* ===============================
+   PRODUCT CARD HOVER
+================================ */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important;
+}

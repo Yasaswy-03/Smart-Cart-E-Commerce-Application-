@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="admin-page">
+
+<h2 class="page-title">Product Details</h2>
+
+<img src="/static/uploads/product_images/{{ product.image }}"
+     class="table-img" style="width:200px;">
+
+<p><strong>Name:</strong> {{ product.name }}</p>
+<p><strong>Description:</strong> {{ product.description }}</p>
+<p><strong>Category:</strong> {{ product.category }}</p>
+<p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+<a href="/admin/item-list" class="link-btn">
+    Back to List
+</a>
+
+</body>
+</html>

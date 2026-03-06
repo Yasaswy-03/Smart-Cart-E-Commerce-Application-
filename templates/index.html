@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCart - Home</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-page">
+
+    <div class="home-wrapper">
+        <h1 class="index">Welcome to ShopEase</h1>
+
+        <p class="home-tagline">
+            Premium shopping made simple 🛒
+        </p>
+
+        <div class="box">
+            <div class="inner-box admin-box">
+                <i class="fa fa-user-shield fa-3x mb-3" style="color: #0d4a2d;"></i>
+                <br>
+                <a href="/admin-login">Admin Portal</a>
+            </div>
+
+            <div class="inner-box user-box">
+                <i class="fa fa-users fa-3x mb-3" style="color: #1d976c;"></i>
+                <br>
+                <a href="/user-login">User Portal</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+
+</html>

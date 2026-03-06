@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Verify OTP</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="auth-page">
+
+    <h2 class="auth-title">Verify OTP</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="auth-error">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form action="/user-verify-otp"
+          method="POST"
+          class="auth-form">
+
+        <div class="auth-box">
+
+            <label>Enter OTP:</label>
+            <input type="text"
+                   name="otp"
+                   placeholder="Enter the OTP sent to your email"
+                   required>
+
+            <button type="submit" class="primary-btn">
+                Verify OTP
+            </button>
+
+        </div>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/user-dashboard">🛍 ShopEase</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="userNavbar">
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/user/cart">
+            Cart
+            <span class="badge bg-light text-dark">
+              {{ session.get('cart', {}) | length }}
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/user/my-orders">My Orders</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            👤 {{ user_name }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/user/profile">My Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/user-logout">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+<!-- ================= NAVBAR END ================= -->
+
+<div class="container py-5">
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-success text-center">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- ================= SEARCH & FILTER ================= -->
+  <div class="row mb-4 g-2">
+    <div class="col-md-6">
+      <form method="GET" action="/user-dashboard" class="d-flex">
+        <input type="text"
+               name="search"
+               class="form-control me-2"
+               placeholder="Search products..."
+               value="{{ request.args.get('search', '') }}">
+        <button class="btn brand-green">Search</button>
+      </form>
+    </div>
+
+    <div class="col-md-4">
+      <form method="GET" action="/user-dashboard" class="d-flex">
+        <select name="category" class="form-select me-2">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.category }}"
+              {% if request.args.get('category') == cat.category %}selected{% endif %}>
+              {{ cat.category }}
+            </option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-outline-secondary">Filter</button>
+      </form>
+    </div>
+  </div>
+  <!-- ================= SEARCH & FILTER END ================= -->
+
+  <!-- ================= PRODUCTS ================= -->
+  <h4 class="fw-bold mb-4 text-center">🛍 Available Products</h4>
+
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card h-100 shadow-sm product-card">
+
+        <img src="/static/uploads/product_images/{{ product.image }}"
+             class="card-img-top p-3"
+             style="height:180px; object-fit:contain;"
+             alt="{{ product.name }}">
+
+        <div class="card-body d-flex flex-column">
+          <h6 class="fw-bold">{{ product.name }}</h6>
+          <p class="text-muted mb-1">{{ product.category }}</p>
+          <p class="brand-text fw-bold fs-5 mb-3">₹{{ product.price }}</p>
+
+          <a href="/user/product/{{ product.product_id }}"
+             class="btn brand-green mt-auto">
+            View Details
+          </a>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <!-- ================= PRODUCTS END ================= -->
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer-section mt-5">
+
+<div class="container">
+
+<div class="row">
+
+<!-- LEFT : COPYRIGHT -->
+
+<!-- LEFT : QUICK LINKS + COPYRIGHT -->
+
+<div class="col-md-6 footer-left">
+
+<h6 class="footer-title">Quick Links</h6>
+
+<ul class="list-unstyled footer-links">
+
+<li><a href="/user-dashboard">Home</a></li>
+
+<li><a href="/user/products">Products</a></li>
+
+<li><a href="/user/cart">Cart</a></li>
+
+<li><a href="/user/my-orders">My Orders</a></li>
+
+<li><a href="/user/profile">My Profile</a></li>
+
+</ul>
+
+<hr>
+
+<p class="copyright">
+© 2026 <strong>ShopEase</strong>. All rights reserved.
+</p>
+
+<p class="build-text">
+Built with ❤️ using Flask & Bootstrap
+</p>
+
+</div>
+
+<!-- RIGHT : CONTACT -->
+
+<div class="col-md-6">
+
+<h6 class="footer-title">Contact Us</h6>
+
+<form action="/contact-us" method="POST">
+
+<input type="text"
+name="name"
+class="form-control mb-2"
+placeholder="Your Name"
+required>
+
+<input type="email"
+name="email"
+class="form-control mb-2"
+placeholder="Your Email"
+required>
+
+<textarea
+name="message"
+class="form-control mb-2"
+rows="3"
+placeholder="Write your query..."
+required></textarea>
+
+<button class="btn contact-btn w-100">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

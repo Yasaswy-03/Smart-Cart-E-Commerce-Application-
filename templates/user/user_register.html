@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="auth-page">
+
+<h2 class="auth-title">User Registration</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="auth-error">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST" action="/user-register" class="auth-form">
+    <div class="auth-box">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <button type="submit" class="primary-btn">
+            Register
+        </button>
+
+        <a href="/user-login">
+            Already have an account? Login
+        </a>
+
+    </div>
+</form>
+
+</body>
+</html>

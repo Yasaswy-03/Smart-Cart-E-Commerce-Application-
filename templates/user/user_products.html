@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS (USER MODULE ONLY) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your existing CSS -->
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+
+    <h3 class="fw-bold mb-4">All Products</h3>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- SEARCH & FILTER -->
+    <div class="row mb-4 g-2">
+        <div class="col-md-6">
+            <form method="GET" action="/user/products" class="d-flex">
+                <input type="text"
+                       name="search"
+                       class="form-control me-2"
+                       placeholder="Search products..."
+                       value="{{ request.args.get('search', '') }}">
+                <button type="submit" class="btn brand-green">
+                    Search
+                </button>
+            </form>
+        </div>
+
+        <div class="col-md-4">
+            <form method="GET" action="/user/products" class="d-flex">
+                <select name="category" class="form-select me-2">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.category }}"
+                        {% if request.args.get('category') == cat.category %} selected {% endif %}>
+                        {{ cat.category }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-outline-secondary">
+                    Filter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="row g-4">
+
+        {% for product in products %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm product-card">
+
+                <img src="/static/uploads/product_images/{{ product.image }}"
+                     class="card-img-top p-3"
+                     style="height:180px; object-fit:contain;"
+                     alt="{{ product.name }}">
+
+                <div class="card-body d-flex flex-column">
+                    <h6 class="fw-bold">{{ product.name }}</h6>
+                    <p class="text-muted mb-1">{{ product.category }}</p>
+
+                    <p class="brand-text fw-bold fs-5 mb-3">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <a href="/user/product/{{ product.product_id }}"
+                       class="btn brand-green mt-auto">
+                        View Details
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- FOOTER LINKS -->
+    <div class="mt-4">
+        <a href="/user-dashboard" class="btn btn-outline-secondary me-2">
+            Dashboard
+        </a>
+        <a href="/user/cart" class="btn btn-outline-secondary">
+            Cart
+        </a>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Profile</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="admin-page">
+
+<h2 class="page-title">Admin Profile</h2>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="success-msg">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<!-- Current Profile Image -->
+{% if admin.profile_image %}
+    <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}"
+         class="profile-img">
+{% else %}
+    <p class="info-text">No Profile Image</p>
+{% endif %}
+
+<form method="POST"
+      action="/admin/profile"
+      enctype="multipart/form-data"
+      class="admin-form">
+
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ admin.name }}" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ admin.email }}" required>
+
+    <label>New Password (optional):</label>
+    <input type="password" name="password">
+
+    <label>Upload New Profile Image (optional):</label>
+    <input type="file" name="profile_image" accept="image/*">
+
+    <button type="submit" class="primary-btn">
+        Update Profile
+    </button>
+
+</form>
+
+<a href="/admin-dashboard" class="link-btn">
+    Back to Dashboard
+</a>
+
+</body>
+</html>

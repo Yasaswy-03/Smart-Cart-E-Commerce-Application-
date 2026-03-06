@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Signup</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body class="auth-page">
+
+<h2 class="auth-title">Admin Registration</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="auth-error">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST" action="/admin-signup" class="auth-form">
+    <div class="auth-box">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Admin Secret Code:</label>
+        <input type="password" name="secret_code" required>
+
+        <button type="submit" class="primary-btn">
+            Send OTP
+        </button>
+
+    </div>
+</form>
+
+</body>
+</html>

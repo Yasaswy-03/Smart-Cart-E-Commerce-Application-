@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delivery Address</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f1f3f6;
+}
+
+/* step bar */
+
+.step-bar{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-bottom:40px;
+font-weight:600;
+}
+
+.step{
+color:#999;
+}
+
+.step.active{
+color:#0d6efd;
+}
+
+/* card design */
+
+.address-card{
+border-radius:12px;
+padding:30px;
+transition:0.3s;
+}
+
+.address-card:hover{
+transform:translateY(-4px);
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+.price-card{
+border-radius:12px;
+padding:25px;
+}
+
+/* icons in inputs */
+
+.input-group-text{
+background:white;
+}
+
+/* address type */
+
+.address-type button{
+border:1px solid #ddd;
+background:white;
+padding:6px 15px;
+border-radius:20px;
+margin-right:10px;
+}
+
+.address-type button.active{
+background:#0d6efd;
+color:white;
+}
+
+/* button */
+
+.save-btn{
+background:#ff5722;
+border:none;
+padding:15px;
+font-weight:700;
+transition:0.3s;
+}
+
+.save-btn:hover{
+background:#e64a19;
+transform:scale(1.02);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+<!-- Checkout Steps -->
+
+<div class="step-bar">
+
+<div class="step active">
+<i class="fa fa-location-dot"></i> Address
+</div>
+
+<div class="step">
+<i class="fa fa-credit-card"></i> Payment
+</div>
+
+<div class="step">
+<i class="fa fa-circle-check"></i> Confirmation
+</div>
+
+</div>
+
+
+<div class="row">
+
+<!-- ADDRESS -->
+
+<div class="col-lg-8">
+
+<div class="card shadow address-card">
+
+<h4 class="mb-4 fw-bold">DELIVERY ADDRESS</h4>
+
+<form method="POST">
+
+<div class="row mb-3">
+
+<div class="col-md-6">
+<div class="input-group">
+<span class="input-group-text">
+<i class="fa fa-user"></i>
+</span>
+<input type="text" class="form-control" name="name" placeholder="Full Name" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="input-group">
+<span class="input-group-text">
+<i class="fa fa-phone"></i>
+</span>
+<input type="tel" class="form-control" name="mobile" placeholder="Mobile Number" required>
+</div>
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<textarea class="form-control" rows="4" name="address" placeholder="House No, Street, Area"></textarea>
+
+</div>
+
+<div class="row mb-3">
+
+<div class="col-md-6">
+<input type="text" class="form-control" id="city" name="city" placeholder="City">
+</div>
+
+<div class="col-md-6">
+<input type="text" class="form-control" id="pincode" name="pincode" placeholder="Pincode">
+</div>
+
+</div>
+
+<!-- address type -->
+
+<div class="mb-4">
+
+<label class="fw-bold mb-2">Address Type</label>
+
+<div class="address-type">
+
+<button type="button" onclick="selectType(this)">Home</button>
+
+<button type="button" onclick="selectType(this)">Work</button>
+
+</div>
+
+</div>
+
+<button class="btn save-btn text-white w-100">
+SAVE AND DELIVER HERE
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- PRICE DETAILS -->
+
+<div class="col-lg-4">
+
+<div class="card shadow price-card">
+
+<h5 class="fw-bold text-secondary mb-4">
+PRICE DETAILS
+</h5>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Price (1 items)</span>
+<span id="price">₹{{price}}</span>
+</div>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Discount</span>
+<span class="text-success">- ₹0</span>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+<span>Delivery Charges</span>
+<span class="text-success">FREE</span>
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between fw-bold">
+<span>Total Amount</span>
+<span id="total">₹{{price}}</span>
+</div>
+
+<p class="text-success small mt-2">
+You will save ₹0 on this order
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* address type selection */
+
+function selectType(btn){
+
+document.querySelectorAll(".address-type button")
+.forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+}
+
+/* pincode auto city example */
+
+document.getElementById("pincode").addEventListener("keyup",function(){
+
+let pin=this.value;
+
+if(pin.length==6){
+
+document.getElementById("city").value="Detected City";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
